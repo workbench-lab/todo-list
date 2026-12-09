@@ -71,7 +71,11 @@ function focusedRowId(): string | null {
 }
 
 function focusRow(id: string | null, fallback: HTMLElement | null) {
+  const focusedBefore = document.activeElement
   requestAnimationFrame(() => {
+    // If the user has already moved the focus somewhere else during this frame, leave it there.
+    const focusedNow = document.activeElement
+    if (focusedNow !== focusedBefore && focusedNow !== null && focusedNow !== document.body) return
     const row = id ? document.querySelector<HTMLElement>(`[data-todo-id="${CSS.escape(id)}"]`) : null
     ;(row ?? fallback)?.focus()
   })
