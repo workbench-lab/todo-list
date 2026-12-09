@@ -284,6 +284,8 @@ export default function App() {
               </AnimatePresence>
               {/* Always mounted, so the last row still animates out. */}
               <TodoList
+                // A new list per filter: switching tabs swaps rows at once instead of animating leftovers out.
+                key={filter}
                 todos={visibleTodos}
                 onToggle={handleToggle}
                 onEdit={actions.edit}
