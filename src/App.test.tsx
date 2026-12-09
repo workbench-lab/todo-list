@@ -433,6 +433,8 @@ describe('App', () => {
       const { user } = renderApp()
       await user.click(screen.getByRole('button', { name: 'Удалить: B' }))
       await expectTitles(['A', 'C'])
+      // Let the delete's own focus hand-off (one frame later) land first, so it cannot steal the focus back.
+      await waitFor(() => expect(row('C')).toHaveFocus())
 
       act(() => undoButton().focus())
       await user.keyboard('{Enter}')
@@ -445,6 +447,7 @@ describe('App', () => {
       const { user } = renderApp()
       await user.click(screen.getByRole('button', { name: 'Удалить: A' }))
       await expectTitles(['B'])
+      await waitFor(() => expect(row('B')).toHaveFocus())
       act(() => checkbox('B').focus())
 
       await user.keyboard('{Control>}z{/Control}')
