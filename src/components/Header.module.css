@@ -1,0 +1,50 @@
+.header {
+  display: grid;
+  gap: 14px;
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  /* The 44px toggle overhangs the row so the date line keeps its height, and sits centred over the 64px ring. */
+  margin-block: -6px;
+  margin-inline-end: 10px;
+}
+
+.date {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.titleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titles {
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.25rem);
+  line-height: 1.08;
+  font-weight: 720;
+  letter-spacing: -0.03em;
+  color: var(--text);
+}
+
+.status {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+}

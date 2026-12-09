@@ -1,0 +1,321 @@
+.item {
+  position: relative;
+  list-style: none;
+  border-radius: 18px;
+  outline: none;
+}
+
+.card {
+  --lift-value: var(--lift, 0);
+  /* Height of the row controls (the checkbox hit area); a one-line title is padded to the same height. */
+  --control: 44px;
+  --action: 40px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 26px 44px minmax(0, 1fr) auto;
+  /* Top, not centre: on a multi-line task the controls stay level with the first line, as in Things or Todoist. */
+  align-items: start;
+  min-height: 60px;
+  padding: 7px 8px 7px 0;
+  border-radius: 18px;
+  background: var(--item-bg);
+  border: 1px solid var(--item-border);
+  box-shadow:
+    var(--shadow-item),
+    0 calc(var(--lift-value) * 18px) calc(var(--lift-value) * 40px) -12px
+      rgb(var(--shadow-rgb) / calc(var(--lift-value) * 0.3));
+  transition:
+    border-color 0.2s ease,
+    background-color 0.25s ease;
+}
+
+.card:hover {
+  border-color: var(--item-border-hover);
+}
+
+.item[data-completed] .card {
+  background: var(--item-bg-done);
+}
+
+/* Editing draws the same single ring as keyboard focus on the row; the field inside has none of its own. */
+.item:focus-visible .card,
+.card[data-editing] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+
+/* Drag handle: the full height of the card is the grab area, the grip sits level with the first line. */
+.handle {
+  align-self: stretch;
+  display: grid;
+  grid-template-rows: var(--control);
+  place-items: center;
+  margin-block: -7px;
+  padding-block: 7px;
+  border-radius: 18px 0 0 18px;
+  color: var(--text-subtle);
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    opacity 0.2s ease,
+    color 0.2s ease;
+}
+
+.handle:hover {
+  color: var(--text-muted);
+}
+
+.handle:active {
+  cursor: grabbing;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .handle {
+    opacity: 0;
+  }
+
+  .card:hover .handle,
+  .item:focus-within .handle,
+  .item:focus-visible .handle {
+    opacity: 1;
+  }
+}
+
+/* After the hover rules: the edit field has focus, which would show the handle at full strength again. */
+.card[data-editing] .handle {
+  cursor: default;
+  opacity: 0.25;
+}
+
+/* Checkbox */
+.check {
+  position: relative;
+  width: 44px;
+  height: var(--control);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.checkbox {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.box {
+  /* Purely visual: the real (transparent) checkbox above it takes every click, even mid-animation. */
+  pointer-events: none;
+  width: 24px;
+  height: 24px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid var(--check-border);
+  background: var(--check-bg);
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.check:hover .box {
+  border-color: var(--accent);
+}
+
+/* A solid ring like every other control: a checked box is already accent-filled, so a colour change alone shows nothing. */
+.checkbox:focus-visible + .box {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.checkbox:active + .box {
+  transform: scale(0.86);
+}
+
+.checkbox:checked + .box {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.tick {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: var(--accent-contrast);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 20;
+  stroke-dashoffset: 20;
+  transition: stroke-dashoffset 0.28s cubic-bezier(0.65, 0, 0.35, 1) 0.04s;
+}
+
+.checkbox:checked + .box .tick {
+  stroke-dashoffset: 0;
+}
+
+/* Title, and the edit field that takes its place with the same box, so the text does not move */
+.title,
+.editInput {
+  min-width: 0;
+  /* Centres the first line on the controls; a one-line title is then exactly as tall as they are. */
+  padding: calc((var(--control) - 1lh) / 2) 8px calc((var(--control) - 1lh) / 2) 6px;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.title {
+  color: var(--text);
+  transition: color 0.25s ease;
+}
+
+/* The strike-through is a background line on the inline text, so it sweeps across every wrapped line. */
+.text {
+  background-image: linear-gradient(var(--strike), var(--strike));
+  background-repeat: no-repeat;
+  background-position: 0 56%;
+  background-size: 0% 2px;
+  transition: background-size 0.4s cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+.item[data-completed] .title {
+  color: var(--text-done);
+}
+
+.item[data-completed] .text {
+  background-size: 100% 2px;
+}
+
+.editInput {
+  display: block;
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  font-family: inherit;
+  letter-spacing: inherit;
+  color: var(--text);
+  caret-color: var(--accent);
+  resize: none;
+  overflow: hidden;
+  /* Grows with the text; TodoItem sets the height itself where this is not supported. */
+  field-sizing: content;
+}
+
+.editInput:focus-visible {
+  outline: none;
+}
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 2px;
+  /* Centres the 40px buttons on the controls line. */
+  margin-top: calc((var(--control) - 40px) / 2);
+}
+
+/* Editing shows one button instead of two; keeping their width keeps the text wrapped exactly as it was. */
+.card[data-editing] .actions {
+  justify-content: flex-end;
+  min-width: calc(var(--action) * 2 + 2px);
+}
+
+.action {
+  width: var(--action);
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  color: var(--text-subtle);
+  transition:
+    background-color 0.15s ease,
+    color 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.action:hover {
+  background: var(--hover);
+  color: var(--text);
+}
+
+.action:active {
+  background: var(--active);
+}
+
+.danger:hover {
+  background: var(--danger-soft);
+  color: var(--danger);
+}
+
+.save,
+.save:hover {
+  color: var(--accent-text);
+  background: var(--accent-soft);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .action:not(.save) {
+    opacity: 0;
+  }
+
+  .card:hover .action,
+  .item:focus-within .action,
+  .item:focus-visible .action {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 479px) {
+  .card {
+    --action: 38px;
+    grid-template-columns: 22px 42px minmax(0, 1fr) auto;
+    padding-inline-end: 4px;
+  }
+
+  .title,
+  .editInput {
+    padding-inline: 4px 6px;
+  }
+}
+
+/* Windows High Contrast and other forced palettes drop backgrounds, background images and box shadows. */
+@media (forced-colors: active) {
+  .checkbox:checked + .box {
+    forced-color-adjust: none;
+    background: Highlight;
+    border-color: Highlight;
+  }
+
+  .checkbox:checked + .box .tick {
+    stroke: HighlightText;
+  }
+
+  /* The checked box opts out of forced colours above, so its focus ring needs a system colour of its own. */
+  .checkbox:focus-visible + .box {
+    outline-color: Highlight;
+  }
+
+  .item[data-completed] .text {
+    text-decoration: line-through;
+  }
+
+  .item:focus-visible .card,
+  .card[data-editing] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}

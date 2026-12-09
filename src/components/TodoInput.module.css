@@ -1,0 +1,199 @@
+.form {
+  display: flex;
+  gap: 10px;
+}
+
+.field {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  height: 56px;
+  border-radius: 18px;
+  background: var(--field-bg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-inset);
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.field:hover {
+  border-color: var(--border-strong);
+}
+
+.field:focus-within {
+  border-color: var(--accent);
+  background: var(--field-bg-focus);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  /* Transparent normally; forced-colors mode drops the glow and border colour but paints this outline. */
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.leadingIcon {
+  position: absolute;
+  inset-inline-start: 18px;
+  color: var(--text-subtle);
+  pointer-events: none;
+  transition: color 0.2s ease;
+}
+
+.field:focus-within .leadingIcon {
+  color: var(--accent);
+}
+
+.input {
+  flex: 1;
+  /* Grow from zero, so the input's intrinsic width (size=20) never makes the form wider than the card. */
+  width: 0;
+  min-width: 0;
+  height: 100%;
+  padding-inline: 50px 16px;
+  border: 0;
+  background: transparent;
+  font-size: 1rem;
+  color: var(--text);
+  text-overflow: ellipsis;
+  outline: none;
+  border-radius: inherit;
+}
+
+.input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.counter {
+  flex: none;
+  padding-inline-end: 16px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--text-muted);
+}
+
+.counter[data-limit] {
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.shortcut {
+  flex: none;
+  display: none;
+  margin-inline-end: 14px;
+  min-width: 24px;
+  height: 24px;
+  padding-inline: 6px;
+  place-items: center;
+  border-radius: 7px;
+  border: 1px solid var(--border-strong);
+  border-bottom-width: 2px;
+  font: inherit;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-subtle);
+  background: var(--surface-solid);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shortcut {
+    display: grid;
+  }
+
+  .field:focus-within .shortcut {
+    opacity: 0;
+  }
+}
+
+/* In a narrow field the placeholder needs the room more than the icon and the hint do. */
+@container (max-width: 269px) {
+  .leadingIcon,
+  .shortcut {
+    display: none;
+  }
+
+  .input {
+    padding-inline: 16px;
+  }
+}
+
+.submit {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding-inline: 22px;
+  border-radius: 18px;
+  background: var(--accent);
+  color: var(--accent-contrast);
+  font-weight: 650;
+  font-size: 0.9375rem;
+  box-shadow: var(--shadow-accent);
+  transition:
+    background-color 0.2s ease,
+    box-shadow 0.2s ease,
+    transform 0.15s ease,
+    opacity 0.2s ease;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--accent-hover);
+}
+
+.submit:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.submit:disabled {
+  cursor: not-allowed;
+  background: var(--disabled-bg);
+  color: var(--disabled-text);
+  box-shadow: none;
+}
+
+@media (max-width: 479px) {
+  .field,
+  .submit {
+    height: 52px;
+    border-radius: 16px;
+  }
+
+  /* The icon-only submit button already shows a «+»; the room goes to the placeholder instead. */
+  .leadingIcon {
+    display: none;
+  }
+
+  .input {
+    padding-inline: 16px;
+  }
+
+  .submit {
+    width: 52px;
+    padding: 0;
+  }
+
+  .submitLabel {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .submitIcon {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (forced-colors: active) {
+  .field:focus-within {
+    outline-color: Highlight;
+  }
+}

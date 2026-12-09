@@ -1,0 +1,75 @@
+/* Clips the content while the height animates (see EmptyState.tsx). */
+.reveal {
+  overflow: hidden;
+}
+
+.empty {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  padding: 28px 16px 20px;
+  text-align: center;
+}
+
+.art {
+  width: 120px;
+  height: 96px;
+  margin-bottom: 10px;
+}
+
+.sheetBack {
+  fill: var(--accent-soft);
+}
+
+.sheet {
+  fill: var(--surface-solid);
+  stroke: var(--border-strong);
+  stroke-width: 1.5;
+}
+
+.dot {
+  fill: none;
+  stroke: var(--check-border);
+  stroke-width: 2;
+}
+
+.dotDone {
+  fill: var(--accent);
+}
+
+.tick {
+  fill: none;
+  stroke: var(--accent-contrast);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.line {
+  fill: var(--skeleton);
+}
+
+.lineDone {
+  fill: var(--skeleton-done);
+}
+
+.spark {
+  fill: var(--accent);
+  opacity: 0.35;
+}
+
+.title {
+  margin: 0;
+  font-size: 1.0625rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.text {
+  margin: 0;
+  max-width: 34ch;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  color: var(--text-muted);
+  text-wrap: balance;
+}

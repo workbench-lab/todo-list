@@ -1,0 +1,117 @@
+.tabs {
+  /* The compact styles below follow the bar's own width: the viewport is a poor proxy, as the card's padding varies. */
+  container-type: inline-size;
+  display: flex;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 16px;
+  background: var(--segment-bg);
+  border: 1px solid var(--border);
+}
+
+.tab {
+  position: relative;
+  flex: 1 1 auto;
+  min-width: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 40px;
+  padding-inline: 12px;
+  border-radius: 12px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: color 0.2s ease;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tab:hover {
+  color: var(--text);
+}
+
+.tab[aria-pressed='true'] {
+  color: var(--text);
+}
+
+.pill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--segment-active);
+  box-shadow: var(--shadow-segment);
+}
+
+.label,
+.count {
+  position: relative;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.count {
+  flex: none;
+  min-width: 22px;
+  height: 20px;
+  padding-inline: 6px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  background: var(--badge-bg);
+  color: var(--text-muted);
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.tab[aria-pressed='true'] .count {
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
+
+@container (max-width: 390px) {
+  .tab {
+    gap: 4px;
+    padding-inline: 4px;
+    font-size: 0.8125rem;
+  }
+
+  .count {
+    min-width: 20px;
+    padding-inline: 4px;
+  }
+}
+
+/* No room for the badges: hide them visually, but keep the counts in the tab names. */
+@container (max-width: 299px) {
+  .count {
+    position: absolute;
+    width: 1px;
+    min-width: 0;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  /*
+   * Forced colors drop the pill's fill and shadow, so outline it instead. Drawn on the pill (which covers the tab),
+   * the outline stays visible and clear of the tab's own focus ring.
+   */
+  .pill {
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+}

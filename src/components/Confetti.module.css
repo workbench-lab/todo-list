@@ -1,0 +1,23 @@
+.layer {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.piece {
+  position: absolute;
+  top: -4px;
+  left: -3px;
+  width: 6px;
+  height: 8px;
+  border-radius: 2px;
+}
+
+.piece[data-wide] {
+  width: 9px;
+  height: 5px;
+  border-radius: 999px;
+}
