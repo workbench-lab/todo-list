@@ -21,10 +21,10 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  /* The card sits in the middle of the screen; a long list simply grows the page from there. */
-  justify-content: center;
+  /* The card's top edge stays put (about where a centred card of a few tasks would start), so the card
+     never jumps when its height changes with the filter, a new task or an edit. */
   gap: 16px;
-  padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  padding: max(24px, env(safe-area-inset-top), 16vh) 16px max(24px, env(safe-area-inset-bottom));
   /* Nothing in flight (e.g. confetti near the edge of a phone screen) may widen the page. */
   overflow-x: clip;
 }

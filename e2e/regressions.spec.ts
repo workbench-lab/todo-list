@@ -12,10 +12,12 @@ test.beforeEach(async ({ page }) => {
       localStorage.setItem('todo-list:v1', data)
       sessionStorage.setItem('seeded', '1')
     }
-  }, seed([['Первая', true], ['Вторая', true]]))
+  }, seed([['Первая', true], ['Вторая', true], ['Третья', false], ['Четвёртая', false], ['Пятая', false]]))
 })
 
 test('the check mark in the progress ring is upright and centred', async ({ page }) => {
+  // The check only shows when every task is done.
+  await page.addInitScript((data) => localStorage.setItem('todo-list:v1', data), seed([['Первая', true], ['Вторая', true]]))
   await page.goto('./')
   const geometry = await page.evaluate(() => {
     const ring = document.querySelector('[role="img"]')!.getBoundingClientRect()
@@ -32,14 +34,27 @@ test('the check mark in the progress ring is upright and centred', async ({ page
   expect(geometry.dy).toBeLessThan(1)
 })
 
-test('the card is centred vertically when the list is short', async ({ page }) => {
+test('switching tabs moves neither the card nor the tab highlight out of the tab bar', async ({ page }) => {
   await page.goto('./')
-  const offset = await page.evaluate(() => {
-    const card = document.querySelector('main > section')!.getBoundingClientRect()
-    return Math.abs((card.top + card.bottom) / 2 - window.innerHeight / 2)
-  })
-  // The hint line below the card shifts it up a little, which is intended.
-  expect(offset).toBeLessThan(40)
+  const tabs = ['Активные', 'Выполненные', 'Все', 'Активные']
+  const cardTop = () => page.evaluate(() => document.querySelector('main > section')!.getBoundingClientRect().top)
+  const top0 = await cardTop()
+  for (const tab of tabs) {
+    await page.getByRole('button', { name: new RegExp(`^${tab}`) }).click()
+    for (let frame = 0; frame < 8; frame++) {
+      const state = await page.evaluate(() => {
+        const bar = document.querySelector('[role="group"]')!.getBoundingClientRect()
+        const pill = document.querySelector('[aria-pressed] > span:first-child')!.getBoundingClientRect()
+        return {
+          top: document.querySelector('main > section')!.getBoundingClientRect().top,
+          pillInside: pill.top >= bar.top - 1 && pill.bottom <= bar.bottom + 1,
+        }
+      })
+      expect(state.top).toBeCloseTo(top0, 0)
+      expect(state.pillInside).toBe(true)
+      await page.waitForTimeout(40)
+    }
+  }
 })
 
 test('a dragged row cannot leave the list', async ({ page, isMobile }) => {
@@ -68,4 +83,14 @@ test('a dragged row cannot leave the list', async ({ page, isMobile }) => {
   // A couple of px of slack for the lift scale while dragging.
   expect(during.overflowBelow).toBeLessThan(3)
   expect(during.pageHeight).toBeLessThanOrEqual(pageHeight)
+})
+
+test('leaving an empty tab removes its empty state', async ({ page }) => {
+  await page.addInitScript((data) => localStorage.setItem('todo-list:v1', data), seed([['Первая', true], ['Вторая', true]]))
+  await page.goto('./')
+  await page.getByRole('button', { name: /^Активные/ }).click()
+  await expect(page.getByText('Активных задач нет')).toBeVisible()
+  await page.getByRole('button', { name: /^Все/ }).click()
+  await expect(page.getByText('Активных задач нет')).toHaveCount(0)
+  await expect(page.locator('svg[viewBox="0 0 120 96"]')).toHaveCount(0)
 })

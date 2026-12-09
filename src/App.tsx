@@ -277,7 +277,8 @@ export default function App() {
             {/* The rows and the empty state overlap in one cell while one replaces the other,
                 so the card height follows the taller of the two. */}
             <div className={styles.listArea}>
-              <AnimatePresence initial={false}>
+              {/* Keyed by filter like the list: a tab switch swaps the empty state at once, no fading ghost. */}
+              <AnimatePresence initial={false} key={`empty-${filter}`}>
                 {visibleTodos.length === 0 && (
                   <EmptyState key="empty" filter={filter} hasTodos={stats.total > 0} />
                 )}
@@ -285,7 +286,7 @@ export default function App() {
               {/* Always mounted, so the last row still animates out. */}
               <TodoList
                 // A new list per filter: switching tabs swaps rows at once instead of animating leftovers out.
-                key={filter}
+                key={`list-${filter}`}
                 todos={visibleTodos}
                 onToggle={handleToggle}
                 onEdit={actions.edit}
