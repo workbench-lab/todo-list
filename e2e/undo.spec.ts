@@ -104,8 +104,15 @@ test.describe('delete and undo', () => {
   test('the toast fits the screen and keeps the undo button reachable', async ({ app, page }) => {
     await app.deleteButton('B').click()
     await expect(app.undoButton).toBeVisible()
-    const box = await app.undoButton.boundingBox()
     const viewport = page.viewportSize()!
+    // The toast springs in from below; measure it once it has come to rest.
+    await expect
+      .poll(async () => {
+        const rest = await app.undoButton.boundingBox()
+        return rest ? rest.y + rest.height : Infinity
+      })
+      .toBeLessThanOrEqual(viewport.height)
+    const box = await app.undoButton.boundingBox()
     expect(box).not.toBeNull()
     expect(box!.x).toBeGreaterThanOrEqual(0)
     expect(box!.x + box!.width).toBeLessThanOrEqual(viewport.width)
