@@ -1,3 +1,4 @@
+import { createRef } from 'react'
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { Reorder } from 'motion/react'
@@ -17,9 +18,10 @@ const makeTodo = (overrides: Partial<Todo> = {}): Todo => ({
 function setup(todo = makeTodo()) {
   const user = userEvent.setup()
   const callbacks = { onToggle: vi.fn(), onEdit: vi.fn(), onDelete: vi.fn(), onGrabKey: vi.fn() }
+  const dragBounds = createRef<HTMLUListElement>()
   const ui = (item: Todo) => (
-    <Reorder.Group as="ul" values={[item.id]} onReorder={() => {}}>
-      <TodoItem todo={item} {...callbacks} />
+    <Reorder.Group ref={dragBounds} as="ul" values={[item.id]} onReorder={() => {}}>
+      <TodoItem todo={item} {...callbacks} dragBounds={dragBounds} />
     </Reorder.Group>
   )
   const view = render(ui(todo))

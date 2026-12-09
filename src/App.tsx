@@ -329,7 +329,6 @@ export default function App() {
           </p>
         )}
 
-        <p className={styles.credits}>Задачи хранятся только в этом браузере · Сделано с помощью Claude Code</p>
       </main>
 
       <UndoToast toast={toast} onUndo={handleUndo} onExpire={handleUndoExpire} />

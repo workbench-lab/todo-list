@@ -24,7 +24,7 @@ export function ProgressRing({ completed, total }: ProgressRingProps) {
       role="img"
       aria-label={total === 0 ? 'Задач пока нет' : `Выполнено ${percent}%`}
     >
-      <svg width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
+      <svg className={styles.circle} width={SIZE} height={SIZE} viewBox={`0 0 ${SIZE} ${SIZE}`} aria-hidden="true">
         <circle className={styles.track} cx={SIZE / 2} cy={SIZE / 2} r={RADIUS} strokeWidth={STROKE} />
         <motion.circle
           className={styles.progress}

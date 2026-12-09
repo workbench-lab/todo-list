@@ -57,6 +57,8 @@ export function TodoList(props: TodoListProps) {
   }, [])
 
   // Mirrors motion's keyboard grab: Space grabs and drops, Escape cancels, and any blur of the row drops it.
+  const listRef = useRef<HTMLUListElement>(null)
+
   const handleGrabKey = useCallback((id: string, key: GrabKey) => {
     const { ids, onKeyboardMove } = latest.current
     const wasGrabbed = grabbedId.current === id
@@ -71,6 +73,7 @@ export function TodoList(props: TodoListProps) {
   return (
     <>
       <Reorder.Group
+        ref={listRef}
         as="ul"
         axis="y"
         values={ids}
@@ -87,6 +90,7 @@ export function TodoList(props: TodoListProps) {
               onEdit={handleEdit}
               onDelete={handleDelete}
               onGrabKey={handleGrabKey}
+              dragBounds={listRef}
             />
           ))}
         </AnimatePresence>

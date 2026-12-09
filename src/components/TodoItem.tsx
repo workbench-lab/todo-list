@@ -1,5 +1,14 @@
 import { Reorder, useDragControls, useMotionValue, type Variants } from 'motion/react'
-import { memo, useLayoutEffect, useRef, useState, type FocusEvent, type KeyboardEvent, type MouseEvent } from 'react'
+import {
+  memo,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FocusEvent,
+  type KeyboardEvent,
+  type MouseEvent,
+  type RefObject,
+} from 'react'
 import { MAX_TITLE_LENGTH, normalizeTitle } from '../lib/todos'
 import type { Todo } from '../types'
 import { CheckIcon, GripIcon, PencilIcon, TrashIcon } from './icons'
@@ -14,6 +23,8 @@ interface TodoItemProps {
   onEdit: (id: string, title: string) => void
   onDelete: (id: string) => void
   onGrabKey: (id: string, key: GrabKey) => void
+  /** The list element: a dragged row cannot leave it (no drops outside, no page growing while dragging). */
+  dragBounds: RefObject<HTMLUListElement | null>
 }
 
 export const REORDER_HINT_ID = 'todo-reorder-hint'
@@ -52,7 +63,7 @@ function fitToContent(field: HTMLTextAreaElement) {
   if (field.scrollHeight > 0) field.style.height = `${field.scrollHeight}px`
 }
 
-function TodoItemComponent({ todo, onToggle, onEdit, onDelete, onGrabKey }: TodoItemProps) {
+function TodoItemComponent({ todo, onToggle, onEdit, onDelete, onGrabKey, dragBounds }: TodoItemProps) {
   const dragControls = useDragControls()
   // A motion value, not just a variant value: motion re-renders a value it tracks when transitionEnd sets it,
   // while an untracked one only reached the DOM on the next unrelated render, clipping a new row's shadow.
@@ -146,6 +157,8 @@ function TodoItemComponent({ todo, onToggle, onEdit, onDelete, onGrabKey }: Todo
       data-completed={todo.completed || undefined}
       dragListener={false}
       dragControls={dragControls}
+      dragConstraints={dragBounds}
+      dragElastic={0}
       layout="position"
       variants={itemVariants}
       initial="hidden"

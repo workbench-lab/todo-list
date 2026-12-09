@@ -7,7 +7,8 @@
   place-items: center;
 }
 
-.ring svg {
+/* Only the ring itself is turned to start at 12 o'clock; the check icon in the label must stay upright. */
+.circle {
   position: absolute;
   inset: 0;
   transform: rotate(-90deg);
